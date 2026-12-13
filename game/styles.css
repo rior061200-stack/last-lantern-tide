@@ -1,0 +1,55 @@
+/* The Last Lantern Tide stage: one 1280x800 painted canvas, paper-dark
+   page around it, help line under the frame. No external fonts or images. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0E2233;
+  color: #E8D9B0;
+  font-family: Verdana, Geneva, sans-serif;
+}
+
+#stage {
+  width: min(1280px, 100vw);
+  margin: 0 auto;
+  padding: 10px 0 18px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  background: #123B4F;
+  border: 4px solid #1B2430;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#help {
+  margin: 12px 6px 0;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: center;
+  color: #C9D6D2;
+}
+
+#help b {
+  color: #FFD98A;
+}
+
+@media (max-width: 720px) {
+  #help {
+    font-size: 13px;
+    text-align: left;
+  }
+}
