@@ -20,16 +20,16 @@ function paperPanel(ctx, x, y, w, h) {
 
 function screenTitle(ctx, title, subtitle) {
   ctx.fillStyle = INK;
-  ctx.font = 'bold 38px Georgia, serif';
-  ctx.fillText(title, 44, 118);
+  ctx.font = 'bold 42px Georgia, serif';
+  ctx.fillText(title, 44, 134);
   ctx.font = 'bold 21px Verdana, sans-serif';
   ctx.fillStyle = '#7E3A26';
-  ctx.fillText(subtitle, 44, 150);
+  ctx.fillText(subtitle, 44, 166);
 }
 
 // Map: nine named grounds along the coast, open ones lit by the lantern.
 export function drawGroundsMap(ctx, state) {
-  paperPanel(ctx, 28, 76, 1224, 668);
+  paperPanel(ctx, 28, 92, 1224, 652);
   screenTitle(ctx, 'NINE FISHING GROUNDS', 'Click an open ground to sail there · TAB or ESC to fish');
   const spots = [
     [140, 500], [268, 368], [396, 500], [524, 368], [652, 500],
@@ -59,7 +59,7 @@ export function drawGroundsMap(ctx, state) {
     ctx.textAlign = 'center';
     ctx.fillText(open ? String(i + 1) : '🔒', x, y + 12);
     ctx.fillStyle = INK;
-    ctx.font = 'bold 19px Verdana, sans-serif';
+    ctx.font = 'bold 21px Verdana, sans-serif';
     ctx.fillText(ground.name, x, y + 70, 158);
     ctx.font = 'bold 15px Verdana, sans-serif';
     ctx.fillStyle = '#5A4A34';
@@ -86,7 +86,7 @@ export function drawGroundsMap(ctx, state) {
 // Logbook: 36 species, caught ones in colour, the rest silhouettes,
 // with the active harbour orders and who remembers what.
 export function drawLogbookScreen(ctx, state) {
-  paperPanel(ctx, 28, 76, 1224, 668);
+  paperPanel(ctx, 28, 92, 1224, 652);
   const rows = logbookRows(state.save, state.species);
   const caught = rows.filter((r) => r.caught).length;
   screenTitle(
@@ -98,7 +98,7 @@ export function drawLogbookScreen(ctx, state) {
     const col = i % 6;
     const line = Math.floor(i / 6);
     const x = 52 + col * 132;
-    const y = 196 + line * 74;
+    const y = 206 + line * 74;
     ctx.fillStyle = row.caught ? 'rgba(255,250,230,0.9)' : 'rgba(120,116,102,0.35)';
     roundRect(ctx, x, y - 34, 124, 66, 10);
     ctx.fill();
@@ -143,7 +143,7 @@ export function drawLogbookScreen(ctx, state) {
 
 // Shop: lures, boat, line, next ground — and what the day was worth.
 export function drawShopScreen(ctx, state) {
-  paperPanel(ctx, 28, 76, 1224, 668);
+  paperPanel(ctx, 28, 92, 1224, 652);
   const summary = dayWorthSummary(state.save);
   screenTitle(
     ctx,
@@ -216,7 +216,7 @@ export function drawShopScreen(ctx, state) {
 
 export function drawEndingScreen(ctx, ending, summary) {
   ctx.fillStyle = 'rgba(18,30,46,0.82)';
-  ctx.fillRect(0, 56, 1280, 744);
+  ctx.fillRect(0, 86, 1280, 714);
   paperPanel(ctx, 290, 180, 700, 400);
   ctx.fillStyle = VERMILION;
   ctx.font = 'bold 42px Georgia, serif';

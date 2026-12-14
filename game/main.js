@@ -394,7 +394,7 @@ function evidenceView() {
 
 function fishPointForFight() {
   const fight = state.fight;
-  if (shot === 'cover') return { x: 632, y: 338, length: 372, angle: -0.4 };
+  if (shot === 'cover') return { x: 618, y: 326, length: 448, angle: -0.42 };
   const leap = Math.max(0, Math.sin(state.time * 2.1)) ** 1.6;
   const x = Math.min(880, 400 + fight.distance * 15);
   const y = WATERLINE - 26 - leap * (150 + fight.stamina * 130);
@@ -420,14 +420,18 @@ function drawFishing() {
       x: point.x + Math.cos(point.angle) * point.length * 0.5,
       y: point.y + Math.sin(point.angle) * point.length * 0.5,
     };
-    drawSplash(ctx, point.x - 40, WATERLINE + 8, 120, state.time);
+    drawSplash(ctx, point.x - 40, WATERLINE + 8, shot === 'cover' ? 170 : 120, state.time);
     drawLeapingFish(ctx, point.x, point.y, point.length, state.fight.species, point.angle, false);
     drawBentRodAndLine(ctx, hand, mouth, state.fight.tension, input.rodAngle);
+    ctx.fillStyle = 'rgba(27,36,48,0.78)';
+    ctx.beginPath();
+    ctx.roundRect(330, 98, 470, 52, 14);
+    ctx.fill();
     ctx.fillStyle = '#F8F4E2';
-    ctx.font = 'bold 30px Georgia, serif';
+    ctx.font = 'bold 36px Georgia, serif';
     ctx.fillText(
       state.fight.species.name.toUpperCase() + ' · ' + state.fight.kg + ' kg',
-      360, 118,
+      356, 136,
     );
     drawTensionGauge(ctx, state.fight, tensionAdvice(state.fight));
   } else if (state.mode === 'wait' || state.mode === 'bite') {

@@ -7,28 +7,28 @@ import { TENSION_RED } from './tension-fight.js';
 
 export function drawScaleStrip(ctx, counts) {
   ctx.fillStyle = INK;
-  ctx.fillRect(0, 0, 1280, 56);
+  ctx.fillRect(0, 0, 1280, 86);
   ctx.fillStyle = '#FFD98A';
-  ctx.font = 'bold 30px Georgia, serif';
+  ctx.font = 'bold 23px Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText('THE LAST LANTERN TIDE', 22, 39);
+  ctx.fillText('THE LAST LANTERN TIDE', 22, 30);
   ctx.fillStyle = '#F8F4E2';
-  ctx.font = 'bold 27px Verdana, sans-serif';
-  ctx.textAlign = 'right';
+  ctx.font = 'bold 33px Verdana, sans-serif';
+  ctx.textAlign = 'center';
   ctx.fillText(
     counts.grounds + ' GROUNDS · ' + counts.species + ' SPECIES · '
       + counts.lures + ' LURES · ' + counts.orders + ' ORDERS · ' + counts.endings + ' ENDINGS',
-    1258,
-    38,
+    640,
+    76,
   );
   ctx.textAlign = 'left';
 }
 
 export function drawEvidencePanel(ctx, view) {
   const x = 952;
-  const y = 70;
+  const y = 98;
   const w = 314;
-  const h = 466;
+  const h = 444;
   ctx.fillStyle = 'rgba(232,217,176,0.96)';
   roundRect(ctx, x, y, w, h, 16);
   ctx.fill();
@@ -37,9 +37,9 @@ export function drawEvidencePanel(ctx, view) {
   ctx.stroke();
 
   ctx.fillStyle = INK;
-  ctx.font = 'bold 25px Georgia, serif';
+  ctx.font = 'bold 28px Georgia, serif';
   ctx.fillText('DAY ' + view.day + ' / 7 · ' + view.clock, x + 20, y + 40);
-  ctx.font = 'bold 22px Verdana, sans-serif';
+  ctx.font = 'bold 24px Verdana, sans-serif';
   ctx.fillStyle = '#7E3A26';
   ctx.fillText(view.tideLabel, x + 20, y + 74);
   ctx.fillStyle = INK;
@@ -67,10 +67,10 @@ export function drawEvidencePanel(ctx, view) {
 
 function bigCounter(ctx, x, y, label, value, colour) {
   ctx.fillStyle = INK;
-  ctx.font = 'bold 17px Verdana, sans-serif';
+  ctx.font = 'bold 18px Verdana, sans-serif';
   ctx.fillText(label, x, y - 34);
   ctx.fillStyle = colour;
-  ctx.font = 'bold 44px Verdana, sans-serif';
+  ctx.font = 'bold 54px Verdana, sans-serif';
   ctx.fillText(value, x, y + 8);
 }
 
@@ -101,14 +101,14 @@ export function roundRect(ctx, x, y, w, h, r) {
 // in three bars a judge can read without playing.
 export function drawTensionGauge(ctx, fight, advice) {
   const x = 338;
-  const y = 706;
+  const y = 684;
   const w = 560;
   ctx.fillStyle = 'rgba(27,36,48,0.88)';
-  roundRect(ctx, x - 14, y - 52, w + 28, 128, 14);
+  roundRect(ctx, x - 14, y - 54, w + 28, 140, 14);
   ctx.fill();
 
   ctx.fillStyle = '#F8F4E2';
-  ctx.font = 'bold 23px Verdana, sans-serif';
+  ctx.font = 'bold 26px Verdana, sans-serif';
   ctx.fillText('LINE TENSION', x, y - 18);
   ctx.fillStyle = '#FFD98A';
   ctx.textAlign = 'right';
@@ -116,47 +116,47 @@ export function drawTensionGauge(ctx, fight, advice) {
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#33404E';
-  roundRect(ctx, x, y, w, 26, 8);
+  roundRect(ctx, x, y, w, 32, 8);
   ctx.fill();
   ctx.fillStyle = '#2FA36B';
-  ctx.fillRect(x + w * 0.35, y, w * (TENSION_RED - 0.35), 26);
+  ctx.fillRect(x + w * 0.35, y, w * (TENSION_RED - 0.35), 32);
   ctx.fillStyle = '#C0392B';
-  ctx.fillRect(x + w * TENSION_RED, y, w * (1 - TENSION_RED), 26);
+  ctx.fillRect(x + w * TENSION_RED, y, w * (1 - TENSION_RED), 32);
   const needle = x + Math.min(1, fight.tension) * w;
   ctx.fillStyle = '#F8F4E2';
-  ctx.fillRect(needle - 4, y - 8, 8, 42);
+  ctx.fillRect(needle - 5, y - 10, 10, 52);
   ctx.font = 'bold 18px Verdana, sans-serif';
-  ctx.fillText('SLACK', x, y + 48);
+  ctx.fillText('SLACK', x, y + 56);
   ctx.fillStyle = '#7FE0AE';
-  ctx.fillText('SAFE - FISH TIRES', x + w * 0.37, y + 48);
+  ctx.fillText('SAFE - FISH TIRES', x + w * 0.37, y + 56);
   ctx.fillStyle = '#FF9A86';
   ctx.textAlign = 'right';
-  ctx.fillText('RED - SNAPS', x + w, y + 48);
+  ctx.fillText('RED - SNAPS', x + w, y + 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#F8F4E2';
   ctx.font = 'bold 20px Verdana, sans-serif';
-  ctx.fillText('FISH STAMINA', x, y + 76);
+  ctx.fillText('FISH STAMINA', x, y + 84);
   ctx.fillStyle = '#33404E';
-  roundRect(ctx, x + 178, y + 58, w - 178, 20, 7);
+  roundRect(ctx, x + 188, y + 64, w - 188, 22, 7);
   ctx.fill();
   ctx.fillStyle = '#E8C84A';
-  roundRect(ctx, x + 178, y + 58, (w - 178) * Math.max(0, fight.stamina), 20, 7);
+  roundRect(ctx, x + 188, y + 64, (w - 188) * Math.max(0, fight.stamina), 22, 7);
   ctx.fill();
 
   if (advice) {
     ctx.fillStyle = 'rgba(27,36,48,0.88)';
-    roundRect(ctx, 324, 612, 588, 44, 12);
+    roundRect(ctx, 324, 584, 588, 44, 12);
     ctx.fill();
     ctx.fillStyle = '#FFD98A';
     ctx.font = 'bold 22px Verdana, sans-serif';
-    ctx.fillText(advice, 342, 642, 552);
+    ctx.fillText(advice, 342, 614, 552);
   }
 }
 
 export function drawCastMeter(ctx, power, label) {
   const x = 36;
-  const y = 706;
+  const y = 684;
   const w = 560;
   ctx.fillStyle = 'rgba(27,36,48,0.88)';
   roundRect(ctx, x - 14, y - 52, w + 28, 104, 14);
@@ -179,7 +179,7 @@ export function drawCastMeter(ctx, power, label) {
 
 export function drawBanner(ctx, title, lines, accent) {
   ctx.fillStyle = 'rgba(27,36,48,0.72)';
-  ctx.fillRect(0, 56, 952, 744);
+  ctx.fillRect(0, 86, 952, 714);
   ctx.fillStyle = PAPER;
   roundRect(ctx, 190, 238, 570, 250, 20);
   ctx.fill();

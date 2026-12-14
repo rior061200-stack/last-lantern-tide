@@ -11,12 +11,12 @@ export const PAPER = '#E8D9B0';
 
 export function drawDawnHarbour(ctx, view, time) {
   const sky = skyColours(view.minutes);
-  const grad = ctx.createLinearGradient(0, 56, 0, WATERLINE);
+  const grad = ctx.createLinearGradient(0, 86, 0, WATERLINE);
   grad.addColorStop(0, sky.top);
   grad.addColorStop(0.55, sky.mid);
   grad.addColorStop(1, sky.low);
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 56, 1280, WATERLINE - 56);
+  ctx.fillRect(0, 86, 1280, WATERLINE - 86);
 
   drawSun(ctx, sky.sun);
   drawCloudBands(ctx, time);
